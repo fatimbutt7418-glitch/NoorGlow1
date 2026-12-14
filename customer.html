@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b365b">
+<title>NOORGLOW | Beauty & Cosmetics</title>
+<style>
+:root{--plum:#713451;--rose:#c87998;--cream:#fff8f5;--ink:#35232d;--muted:#806d76;--line:#f0dfe6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fffaf8ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:3px;color:var(--plum);font-weight:bold}.logo span{display:block;font:10px Arial;letter-spacing:4px;text-align:center;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;font-size:14px}nav a:hover{color:var(--rose)}
+.hero{max-width:1120px;margin:28px auto 0;padding:48px 22px 55px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.eyebrow{color:var(--rose);font-size:12px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+h1{font:clamp(42px,6vw,68px)/1.05 Georgia,serif;margin:14px 0;color:var(--plum);font-weight:normal}
+.hero p{max-width:480px;color:var(--muted);line-height:1.8;font-size:16px}
+.btn{display:inline-block;background:var(--plum);color:white;text-decoration:none;border:0;border-radius:30px;padding:13px 23px;font-weight:bold;cursor:pointer;margin-top:12px}.btn:hover{background:#54243f}
+.hero-art{min-height:310px;border-radius:48% 48% 18px 18px;background:radial-gradient(circle at 50% 40%,#fff 0 13%,transparent 14%),linear-gradient(140deg,#f3dce5,#d99bb4 55%,#9a5977);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:250px;height:250px}.hero-art:after{width:310px;height:310px}
+.bottle{z-index:1;width:105px;height:190px;border-radius:22px 22px 28px 28px;background:linear-gradient(90deg,#e9c6d3,#fff0f4 45%,#d7a2b5);box-shadow:18px 22px 35px #67334d44;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#713451;font:15px Georgia}
+.bottle:before{content:"";position:absolute;width:38px;height:28px;background:#713451;top:-24px;border-radius:5px 5px 0 0}.bottle:after{content:"";position:absolute;width:20px;height:8px;background:#4b293b;top:-31px;border-radius:4px}
+.section{max-width:1120px;margin:0 auto;padding:38px 22px 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+h2{font:36px Georgia,serif;color:var(--plum);font-weight:normal;margin:8px 0}
+.search{border:1px solid var(--line);border-radius:25px;padding:12px 17px;width:min(100%,260px);font-size:14px;outline:none;background:white}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.filter{border:1px solid var(--line);background:white;color:var(--plum);padding:9px 16px;border-radius:22px;cursor:pointer}.filter.active,.filter:hover{background:var(--plum);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #71345112}
+.product-art{height:205px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f8e8ee,#f2d5e0);font-size:65px}
+.card:nth-child(3n+2) .product-art{background:linear-gradient(135deg,#f5e9df,#e9c9b6)}.card:nth-child(3n) .product-art{background:linear-gradient(135deg,#f2e8f5,#d9c1e2)}
+.info{padding:17px}.tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose);font-weight:bold}.info h3{font:21px Georgia,serif;margin:8px 0}.desc{font-size:13px;line-height:1.5;color:var(--muted);min-height:38px}.bottom{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-weight:bold;color:var(--plum)}.order{font-size:12px;color:var(--plum);text-decoration:none;border:1px solid var(--rose);padding:8px 12px;border-radius:20px}.order:hover{background:var(--plum);color:white}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+.about{background:#f6e9ee;padding:45px 22px;text-align:center}.about p{max-width:650px;margin:12px auto;color:var(--muted);line-height:1.8}
+footer{background:#402635;color:#fff1f5;text-align:center;padding:30px 20px}footer strong{font:25px Georgia;letter-spacing:3px}footer p{font-size:13px;color:#e6cbd6}
+@media(max-width:760px){nav{gap:12px}nav a{font-size:12px}.hero{grid-template-columns:1fr;padding-top:30px}.hero-art{min-height:240px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.logo{font-size:22px}nav a:nth-child(2){display:none}.grid{grid-template-columns:1fr}.product-art{height:190px}.section{padding-top:28px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">NOORGLOW<span>BEAUTY & COSMETICS</span></div><nav><a href="#home">Home</a><a href="#about">About</a><a href="#products">Products</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero" id="home">
+ <div><div class="eyebrow">A little glow goes a long way</div><h1>Beauty that<br>feels like you.</h1><p>Discover your everyday beauty favourites at NOORGLOW. Explore our cosmetics collection and find something that makes you feel confident.</p><a class="btn" href="#products">Explore products</a></div>
+ <div class="hero-art" aria-label="Decorative cosmetics illustration"><div class="bottle">NOOR<br>GLOW</div></div>
+</section>
+<section class="section" id="products">
+ <div class="section-head"><div><div class="eyebrow">Our collection</div><h2>Shop the glow</h2></div><input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products"></div>
+ <div class="filters"><button class="filter active" data-cat="all">All</button><button class="filter" data-cat="makeup">Makeup</button><button class="filter" data-cat="skincare">Skincare</button><button class="filter" data-cat="fragrance">Fragrance</button></div>
+ <div class="grid" id="grid">
+  <article class="card" data-cat="makeup" data-name="lip gloss"><div class="product-art">💄</div><div class="info"><div class="tag">Makeup</div><h3>Lip Gloss</h3><div class="desc">Add your product shade and details here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+  <article class="card" data-cat="skincare" data-name="face serum"><div class="product-art">🧴</div><div class="info"><div class="tag">Skincare</div><h3>Face Serum</h3><div class="desc">Add your product benefits and size here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+  <article class="card" data-cat="makeup" data-name="blush"><div class="product-art">🌸</div><div class="info"><div class="tag">Makeup</div><h3>Soft Blush</h3><div class="desc">Add the available shades and details here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+  <article class="card" data-cat="skincare" data-name="moisturizer"><div class="product-art">🫙</div><div class="info"><div class="tag">Skincare</div><h3>Daily Moisturizer</h3><div class="desc">Add your product description here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+  <article class="card" data-cat="fragrance" data-name="perfume"><div class="product-art">🌷</div><div class="info"><div class="tag">Fragrance</div><h3>Signature Perfume</h3><div class="desc">Add fragrance notes and bottle size here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+  <article class="card" data-cat="makeup" data-name="mascara"><div class="product-art">✨</div><div class="info"><div class="tag">Makeup</div><h3>Volume Mascara</h3><div class="desc">Add your product details here.</div><div class="bottom"><span class="price">Rs. 0</span><a class="order" href="#contact">Order now</a></div></div></article>
+ </div>
+ <p class="note">Demo products and prices are placeholders. Replace them with your real products, photos and prices before publishing.</p>
+</section>
+<section class="about" id="about"><div class="eyebrow">The NOORGLOW touch</div><h2>Glow in your own way.</h2><p>NOORGLOW is your space to explore beauty and cosmetics. We believe beauty is personal, and your choices should be too.</p></section>
+</main>
+<footer id="contact"><strong>NOORGLOW</strong><p>For orders and enquiries</p><p>WhatsApp: Add your business number here</p><p>Instagram: Add your Instagram username here</p><p>© 2026 NOORGLOW. All rights reserved.</p></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];let category='all';
+function update(){const q=document.getElementById('search').value.toLowerCase();cards.forEach(c=>{c.style.display=(category==='all'||c.dataset.cat===category)&&c.dataset.name.includes(q)?'':'none'})}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;update()}));
+document.getElementById('search').addEventListener('input',update);
+</script>
+</body></html>
